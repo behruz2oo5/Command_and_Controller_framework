@@ -1,0 +1,141 @@
+nohup: ignoring input
+2026-02-12 11:23:15,974 - C2-Server - INFO - Database initialized at /home/admin1/beta2.0/server/database/c2.db
+2026-02-12 11:23:15,989 - C2-Server - INFO - Starting C2 Server on 0.0.0.0:5000
+2026-02-12 11:23:15,990 - C2-Server - INFO - Dashboard available at http://localhost:5000
+2026-02-12 11:23:15,990 - C2-Server - INFO - Default login: admin / admin123
+2026-02-12 11:23:15,992 - werkzeug - INFO -  * Restarting with stat
+2026-02-12 11:23:16,369 - C2-Server - INFO - Database initialized at /home/admin1/beta2.0/server/database/c2.db
+2026-02-12 11:23:16,385 - C2-Server - INFO - Starting C2 Server on 0.0.0.0:5000
+2026-02-12 11:23:16,385 - C2-Server - INFO - Dashboard available at http://localhost:5000
+2026-02-12 11:23:16,385 - C2-Server - INFO - Default login: admin / admin123
+2026-02-12 11:23:16,387 - werkzeug - WARNING -  * Debugger is active!
+2026-02-12 11:23:16,389 - werkzeug - INFO -  * Debugger PIN: 112-780-427
+(11899) wsgi starting up on http://0.0.0.0:5000
+(11899) accepted ('127.0.0.1', 49532)
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET / HTTP/1.1" 200 50857 0.003309
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /styles.css HTTP/1.1" 200 40904 0.001008
+(11899) accepted ('127.0.0.1', 49542)
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /app.js HTTP/1.1" 200 73353 0.000740
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /api/agents HTTP/1.1" 200 10445 0.004470
+/home/admin1/beta2.0/server/app.py:120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow()
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /api/stats HTTP/1.1" 200 327 0.006887
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /api/logs?limit=50&offset=0 HTTP/1.1" 200 18794 0.007639
+(11899) accepted ('127.0.0.1', 49546)
+2026-02-12 11:23:21,682 - C2-Server - INFO - Client connected via WebSocket
+127.0.0.1 - - [12/Feb/2026 11:23:21] "GET /api/agents/geo HTTP/1.1" 200 5753 0.002261
+(11899) accepted ('127.0.0.1', 49558)
+(11899) accepted ('127.0.0.1', 49562)
+2026-02-12 11:23:21,946 - C2-Server - INFO - Client connected via WebSocket
+(11899) accepted ('127.0.0.1', 49576)
+(11899) accepted ('127.0.0.1', 49588)
+(11899) accepted ('127.0.0.1', 49600)
+127.0.0.1 - - [12/Feb/2026 11:23:23] "GET /app.js HTTP/1.1" 200 73353 0.000739
+(11899) accepted ('127.0.0.1', 49614)
+(11899) accepted ('127.0.0.1', 55362)
+(11899) accepted ('127.0.0.1', 55364)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:45] "GET /api/stats HTTP/1.1" 200 303 0.002180
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:45] "GET /api/agents HTTP/1.1" 200 10421 0.002131
+(11899) accepted ('127.0.0.1', 59348)
+127.0.0.1 - - [12/Feb/2026 11:23:52] "GET /api/agents HTTP/1.1" 200 10445 0.002259
+(11899) accepted ('127.0.0.1', 59362)
+127.0.0.1 - - [12/Feb/2026 11:23:52] "GET /api/stats HTTP/1.1" 200 327 0.001613
+(11899) accepted ('127.0.0.1', 59372)
+2026-02-12 11:23:55,917 - C2-Server - INFO - Client disconnected from WebSocket
+127.0.0.1 - - [12/Feb/2026 11:23:55] "GET /socket.io/?EIO=4&transport=websocket HTTP/1.1" 200 0 34.238373
+(11899) accepted ('127.0.0.1', 59386)
+(11899) accepted ('127.0.0.1', 59398)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:55] "GET /api/agents HTTP/1.1" 200 10421 0.002196
+(11899) accepted ('127.0.0.1', 59410)
+(11899) accepted ('127.0.0.1', 59422)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:55] "GET /api/stats HTTP/1.1" 200 303 0.002443
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:55] "GET /api/logs?limit=50&offset=0 HTTP/1.1" 200 18770 0.004593
+(11899) accepted ('127.0.0.1', 59432)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:23:55] "GET /api/agents/geo HTTP/1.1" 200 5733 0.001268
+2026-02-12 11:23:55,982 - C2-Server - INFO - Client connected via WebSocket
+(11899) accepted ('127.0.0.1', 49468)
+2026-02-12 11:23:59,948 - C2-Server - INFO - Running Linux build: /home/admin1/beta2.0/server/venv/bin/python -m PyInstaller --onefile --clean --noconsole --distpath=/tmp/tmpaxgax51k --workpath=/tmp/tmpaxgax51k/build --specpath=/tmp/tmpaxgax51k --name=system-update --hidden-import=psutil --hidden-import=requests --hidden-import=Crypto --hidden-import=Crypto.Cipher --hidden-import=Crypto.Cipher.AES --hidden-import=Crypto.Util.Padding --hidden-import=psutil._pslinux --hidden-import=psutil._psposix /tmp/tmpaxgax51k/agent.py
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:09] "POST /api/payload/generate HTTP/1.1" 200 13001131 9.571421
+127.0.0.1 - - [12/Feb/2026 11:24:22] "GET /api/agents HTTP/1.1" 200 10445 0.003336
+127.0.0.1 - - [12/Feb/2026 11:24:22] "GET /api/stats HTTP/1.1" 200 327 0.001601
+127.0.0.1 - - [12/Feb/2026 11:24:22] "GET /api/agents/geo HTTP/1.1" 200 5750 0.001178
+(11899) accepted ('127.0.0.1', 53460)
+(11899) accepted ('127.0.0.1', 53464)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:26] "GET /api/stats HTTP/1.1" 200 303 0.002065
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:26] "GET /api/agents HTTP/1.1" 200 10421 0.001567
+(11899) accepted ('127.0.0.1', 51092)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:27] "GET /api/agents HTTP/1.1" 200 10421 0.002067
+2026-02-12 11:24:28,187 - C2-Server - INFO - Client disconnected from WebSocket
+127.0.0.1 - - [12/Feb/2026 11:24:28] "GET /socket.io/?EIO=4&transport=websocket HTTP/1.1" 200 0 32.223706
+(11899) accepted ('127.0.0.1', 51108)
+(11899) accepted ('127.0.0.1', 51110)
+(11899) accepted ('127.0.0.1', 51114)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:28] "GET /api/agents HTTP/1.1" 200 10421 0.002163
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:28] "GET /api/stats HTTP/1.1" 200 303 0.001975
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:28] "GET /api/logs?limit=50&offset=0 HTTP/1.1" 200 18590 0.004541
+(11899) accepted ('127.0.0.1', 51124)
+(11899) accepted ('127.0.0.1', 51136)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:28] "GET /api/agents/geo HTTP/1.1" 200 5724 0.001508
+2026-02-12 11:24:28,252 - C2-Server - INFO - Client connected via WebSocket
+2026-02-12 11:24:43,337 - C2-Server - INFO - Client disconnected from WebSocket
+127.0.0.1 - - [12/Feb/2026 11:24:43] "GET /socket.io/?EIO=4&transport=websocket HTTP/1.1" 200 0 15.100945
+(11899) accepted ('127.0.0.1', 39846)
+(11899) accepted ('127.0.0.1', 39844)
+(11899) accepted ('127.0.0.1', 39874)
+(11899) accepted ('127.0.0.1', 39876)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:43] "GET /api/agents HTTP/1.1" 200 10421 0.002188
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:43] "GET /api/stats HTTP/1.1" 200 303 0.002853
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:43] "GET /api/logs?limit=50&offset=0 HTTP/1.1" 200 18590 0.004395
+(11899) accepted ('127.0.0.1', 39888)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:43] "GET /api/agents/geo HTTP/1.1" 200 5731 0.001136
+2026-02-12 11:24:43,404 - C2-Server - INFO - Client connected via WebSocket
+(11899) accepted ('127.0.0.1', 39892)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:45] "GET /api/agents HTTP/1.1" 200 10421 0.002500
+(11899) accepted ('127.0.0.1', 49350)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:50] "GET /api/logs? HTTP/1.1" 200 37035 0.008909
+127.0.0.1 - - [12/Feb/2026 11:24:52] "GET /api/agents HTTP/1.1" 200 10445 0.002255
+127.0.0.1 - - [12/Feb/2026 11:24:52] "GET /api/stats HTTP/1.1" 200 327 0.002220
+(11899) accepted ('127.0.0.1', 49364)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:24:54] "GET /api/agents HTTP/1.1" 200 10421 0.002652
+(11899) accepted ('127.0.0.1', 38438)
+(11899) accepted ('127.0.0.1', 38454)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:13] "GET /api/stats HTTP/1.1" 200 303 0.002315
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:13] "GET /api/agents HTTP/1.1" 200 10421 0.001700
+(11899) accepted ('127.0.0.1', 48138)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:18] "GET /api/logs? HTTP/1.1" 200 37035 0.009740
+(11899) accepted ('127.0.0.1', 48140)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:20] "POST /api/auth/logout HTTP/1.1" 200 233 0.003859
+2026-02-12 11:25:20,205 - C2-Server - INFO - Client disconnected from WebSocket
+127.0.0.1 - - [12/Feb/2026 11:25:20] "GET /socket.io/?EIO=4&transport=websocket HTTP/1.1" 200 0 36.815493
+127.0.0.1 - - [12/Feb/2026 11:25:22] "GET /api/agents HTTP/1.1" 200 10445 0.002220
+127.0.0.1 - - [12/Feb/2026 11:25:22] "GET /api/agents/geo HTTP/1.1" 200 5750 0.000998
+127.0.0.1 - - [12/Feb/2026 11:25:22] "GET /api/stats HTTP/1.1" 200 327 0.001524
+(11899) accepted ('127.0.0.1', 48150)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:23] "POST /api/auth/login HTTP/1.1" 200 632 0.204844
+(11899) accepted ('127.0.0.1', 48164)
+(11899) accepted ('127.0.0.1', 48168)
+(11899) accepted ('127.0.0.1', 48170)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:23] "GET /api/agents HTTP/1.1" 200 10421 0.002134
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:23] "GET /api/stats HTTP/1.1" 200 303 0.001500
+(11899) accepted ('127.0.0.1', 48180)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:23] "GET /api/logs?limit=50&offset=0 HTTP/1.1" 200 18564 0.004559
+2026-02-12 11:25:23,915 - C2-Server - INFO - Client connected via WebSocket
+(11899) accepted ('127.0.0.1', 53428)
+10.13.1.171,127.0.0.1 - - [12/Feb/2026 11:25:28] "GET /api/agents HTTP/1.1" 200 10421 0.002762
+
++===============================================================+
+|                                                               |
+|      _____ ___     ______ _____            __  __ ______      |
+|     / ____|__ \   |  ____|  __ \     /\   |  \/  |  ____|     |
+|    | |       ) |  | |__  | |__) |   /  \  | \  / | |__        |
+|    | |      / /   |  __| |  _  /   / /\ \ | |\/| |  __|       |
+|    | |____ / /_   | |    | | \ \  / ____ \| |  | | |____      |
+|     \_____|____|  |_|    |_|  \_\/_/    \_\_|  |_|______|     |
+|                                                               |
+|              C2 Framework - Educational Purpose               |
+|                                                               |
++===============================================================+
+
+  WARNING: For educational use only. Unauthorized access is illegal.
+
+

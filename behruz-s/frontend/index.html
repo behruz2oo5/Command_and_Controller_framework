@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Framework - Dashboard</title>
+    <meta name="description" content="Educational C2 Framework Dashboard for Red Team Training">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%236366f1'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white'>☠</text></svg>">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Leaflet.js for World Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <!-- Login/Register Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-skull-crossbones"></i>
+                </div>
+                <h1>C2 Framework</h1>
+                <p class="subtitle">Command & Control Dashboard</p>
+            </div>
+
+            <!-- Auth Mode Toggle -->
+            <div class="auth-toggle">
+                <button type="button" id="toggle-login" class="auth-toggle-btn active">Login</button>
+                <button type="button" id="toggle-register" class="auth-toggle-btn">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="remember-me" name="remember_me">
+                        Remember me
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+
+                <div id="login-error" class="error-message"></div>
+
+                <div class="forgot-password-link">
+                    <a href="#" id="forgot-password-link">Forgot Password?</a>
+                </div>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgot-password-form" class="login-form hidden">
+                <p class="form-description">Enter your email or username to receive a password reset token.</p>
+
+                <div class="form-group">
+                    <label for="forgot-email">
+                        <i class="fas fa-envelope"></i>
+                        Email or Username
+                    </label>
+                    <input type="text" id="forgot-email" name="email" required autocomplete="email">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-paper-plane"></i>
+                    Request Reset Token
+                </button>
+
+                <div id="forgot-error" class="error-message"></div>
+                <div id="forgot-success" class="success-message"></div>
+
+                <div class="back-to-login">
+                    <a href="#" id="back-to-login-1">Back to Login</a>
+                </div>
+            </form>
+
+            <!-- Reset Password Form -->
+            <form id="reset-password-form" class="login-form hidden">
+                <p class="form-description">Enter the reset token and your new password.</p>
+
+                <div class="form-group">
+                    <label for="reset-token">
+                        <i class="fas fa-key"></i>
+                        Reset Token
+                    </label>
+                    <input type="text" id="reset-token" name="token" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-password">
+                        <i class="fas fa-lock"></i>
+                        New Password
+                    </label>
+                    <input type="password" id="new-password" name="new_password" required minlength="8"
+                        autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-new-password">
+                        <i class="fas fa-lock"></i>
+                        Confirm New Password
+                    </label>
+                    <input type="password" id="confirm-new-password" name="confirm_password" required minlength="8"
+                        autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i>
+                    Reset Password
+                </button>
+
+                <div id="reset-error" class="error-message"></div>
+                <div id="reset-success" class="success-message"></div>
+
+                <div class="back-to-login">
+                    <a href="#" id="back-to-login-2">Back to Login</a>
+                </div>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="register-form" class="login-form hidden">
+                <div class="form-group">
+                    <label for="reg-username">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                    <input type="text" id="reg-username" name="username" required minlength="3" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">
+                        <i class="fas fa-envelope"></i>
+                        Email
+                    </label>
+                    <input type="email" id="reg-email" name="email" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input type="password" id="reg-password" name="password" required minlength="8"
+                        autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password
+                    </label>
+                    <input type="password" id="reg-confirm" name="confirm" required minlength="8"
+                        autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-role">
+                        <i class="fas fa-user-tag"></i>
+                        Role
+                    </label>
+                    <select id="reg-role" name="role" required>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+
+                <div id="register-error" class="error-message"></div>
+                <div id="register-success" class="success-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <i class="fas fa-skull-crossbones"></i>
+                </div>
+                <span class="brand">C2 Framework</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="agents">
+                    <i class="fas fa-desktop"></i>
+                    <span>Agents</span>
+                    <span class="badge" id="agents-count">0</span>
+                </a>
+                <a href="#" class="nav-item" data-page="terminal">
+                    <i class="fas fa-terminal"></i>
+                    <span>Terminal</span>
+                </a>
+                <a href="#" class="nav-item" data-page="files">
+                    <i class="fas fa-folder"></i>
+                    <span>File Manager</span>
+                </a>
+                <a href="#" class="nav-item" data-page="generator">
+                    <i class="fas fa-cogs"></i>
+                    <span>Payload Generator</span>
+                </a>
+                <a href="#" class="nav-item" data-page="logs">
+                    <i class="fas fa-history"></i>
+                    <span>Logs</span>
+                </a>
+                <a href="#" class="nav-item admin-only" data-page="users" style="display:none">
+                    <i class="fas fa-users-cog"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="current-user">Admin</span>
+                </div>
+                <button id="logout-btn" class="btn btn-ghost">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="page-dashboard" class="page active">
+                <header class="page-header">
+                    <h1>Dashboard</h1>
+                    <p class="page-description">Overview of your C2 operations</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon online">
+                            <i class="fas fa-signal"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-online">0</span>
+                            <span class="stat-label">Online Agents</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Total Agents</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon commands">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-commands">0</span>
+                            <span class="stat-label">Commands Today</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon offline">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-offline">0</span>
+                            <span class="stat-label">Offline Agents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- World Map -->
+                <div class="card map-card" id="map-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-globe"></i> Agent Locations</h2>
+                        <div class="card-header-actions">
+                            <button class="btn btn-sm" onclick="refreshMap()" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="toggleMap()" id="map-toggle-btn" title="Collapse">
+                                <i class="fas fa-chevron-up" id="map-toggle-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="world-map" class="world-map"></div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card agents-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-desktop"></i> Active Agents</h2>
+                            <button class="btn btn-sm" onclick="refreshAgents()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="agents-table">
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Hostname</th>
+                                        <th>Username</th>
+                                        <th>OS</th>
+                                        <th>IP Address</th>
+                                        <th>Last Seen</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="agents-tbody">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card activity-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+                        </div>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agents Page -->
+            <section id="page-agents" class="page">
+                <header class="page-header">
+                    <h1>Agents</h1>
+                    <p class="page-description">Manage connected agents</p>
+                </header>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="agent-search" placeholder="Search hostname, IP, username...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filter-status">
+                            <option value="">All Status</option>
+                            <option value="online">Online</option>
+                            <option value="offline">Offline</option>
+                            <option value="sleeping">Sleeping</option>
+                        </select>
+                        <select id="filter-os">
+                            <option value="">All OS</option>
+                            <option value="windows">Windows</option>
+                            <option value="linux">Linux</option>
+                            <option value="android">Android</option>
+                            <option value="macos">macOS</option>
+                        </select>
+                    </div>
+                    <div class="filter-group date-filter">
+                        <label>First Seen:</label>
+                        <input type="date" id="filter-date-from" title="From date">
+                        <span>to</span>
+                        <input type="date" id="filter-date-to" title="To date">
+                    </div>
+                    <button class="btn btn-sm" onclick="clearAgentFilters()" title="Clear Filters">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table" id="agents-full-table">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Agent ID</th>
+                                    <th>Hostname</th>
+                                    <th>Username</th>
+                                    <th>OS</th>
+                                    <th>Architecture</th>
+                                    <th>Internal IP</th>
+                                    <th>External IP</th>
+                                    <th>First Seen</th>
+                                    <th>Last Seen</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agents-full-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terminal Page -->
+            <section id="page-terminal" class="page">
+                <header class="page-header">
+                    <h1>Terminal</h1>
+                    <p class="page-description">Execute commands on agents</p>
+                </header>
+
+                <div class="terminal-container">
+                    <div class="terminal-sidebar">
+                        <h3>Select Agent</h3>
+                        <div class="agent-selector" id="terminal-agents">
+                            <p class="no-agents">No agents connected</p>
+                        </div>
+
+                        <h3>Quick Commands</h3>
+                        <div class="quick-commands">
+                            <button class="quick-cmd" data-cmd="whoami">whoami</button>
+                            <button class="quick-cmd" data-cmd="hostname">hostname</button>
+                            <button class="quick-cmd" data-cmd="ipconfig" data-linux="ifconfig">Network Info</button>
+                            <button class="quick-cmd" data-cmd="systeminfo" data-linux="uname -a">System Info</button>
+                            <button class="quick-cmd" data-cmd="tasklist" data-linux="ps aux">Processes</button>
+                            <button class="quick-cmd" data-cmd="netstat -ano"
+                                data-linux="netstat -tulpn">Connections</button>
+                            <button class="quick-cmd" data-cmd="dir" data-linux="ls -la">List Files</button>
+                            <button class="quick-cmd" data-cmd='{"type":"screenshot"}'>Screenshot</button>
+                        </div>
+                    </div>
+
+                    <div class="terminal-main">
+                        <div class="terminal-header">
+                            <span class="terminal-title" id="terminal-title">No Agent Selected</span>
+                            <div class="terminal-actions">
+                                <button class="btn btn-sm" onclick="clearTerminal()">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                                <button class="btn btn-sm" onclick="exportTerminal()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="terminal-output" id="terminal-output">
+                            <div class="terminal-welcome">
+                                <p>Welcome to C2 Terminal</p>
+                                <p>Select an agent from the sidebar to begin.</p>
+                            </div>
+                        </div>
+
+                        <div class="terminal-input-container">
+                            <span class="prompt">$</span>
+                            <input type="text" id="terminal-input" placeholder="Enter command..." disabled>
+                            <button id="send-cmd" class="btn btn-primary" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Manager Page -->
+            <section id="page-files" class="page">
+                <header class="page-header">
+                    <h1>File Manager</h1>
+                    <p class="page-description">Browse and transfer files</p>
+                </header>
+
+                <div class="file-manager-container">
+                    <div class="file-sidebar">
+                        <h3>Select Agent</h3>
+                        <div class="agent-selector" id="file-agents">
+                            <p class="no-agents">No agents connected</p>
+                        </div>
+                    </div>
+
+                    <div class="file-main">
+                        <div class="file-toolbar">
+                            <div class="breadcrumb" id="file-breadcrumb">
+                                <span>/</span>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn btn-sm" id="btn-search" onclick="promptSearch()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                                <button class="btn btn-sm" id="btn-upload">
+                                    <i class="fas fa-upload"></i> Upload
+                                </button>
+                                <button class="btn btn-sm" id="btn-refresh-files">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="file-list" id="file-list">
+                            <div class="file-placeholder">
+                                <i class="fas fa-folder-open"></i>
+                                <p>Select an agent and browse files</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payload Generator Page -->
+            <section id="page-generator" class="page">
+                <header class="page-header">
+                    <h1>Payload Generator</h1>
+                    <p class="page-description">Generate agents for different platforms</p>
+                </header>
+
+                <div class="generator-grid">
+                    <!-- Windows -->
+                    <div class="generator-card">
+                        <div class="generator-icon windows">
+                            <i class="fab fa-windows"></i>
+                        </div>
+                        <h3>Windows Agent</h3>
+                        <p>Generate Windows executable (.exe)</p>
+
+                        <form id="form-windows" class="generator-form">
+                            <div class="form-group">
+                                <label>C2 Server IP/Domain</label>
+                                <input type="text" name="server" placeholder="192.168.1.100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Port</label>
+                                <input type="number" name="port" value="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Protocol</label>
+                                <select name="protocol">
+                                    <option value="http">HTTP</option>
+                                    <option value="tcp">TCP</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Auto Reconnect Interval (s)</label>
+                                <input type="number" name="auto_reconnect" value="30" placeholder="0 to disable">
+                            </div>
+                            <div class="form-group">
+                                <label>Custom Icon (.ico)</label>
+                                <input type="file" name="icon" accept=".ico">
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="persistence" checked>
+                                    Enable Persistence
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="encryption" checked>
+                                    Enable Encryption
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="anti_debug">
+                                    Anti-Debug Checks
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="obfuscate">
+                                    Obfuscate Code
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-download"></i> Generate Windows Agent
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Linux -->
+                    <div class="generator-card">
+                        <div class="generator-icon linux">
+                            <i class="fab fa-linux"></i>
+                        </div>
+                        <h3>Linux Agent</h3>
+                        <p>Generate Linux binary (ELF) or Python script</p>
+
+                        <form id="form-linux" class="generator-form">
+                            <div class="form-group">
+                                <label>C2 Server IP/Domain</label>
+                                <input type="text" name="server" placeholder="192.168.1.100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Port</label>
+                                <input type="number" name="port" value="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Protocol</label>
+                                <select name="protocol">
+                                    <option value="http">HTTP</option>
+                                    <option value="https">HTTPS</option>
+                                </select>
+                            </div>
+
+                            <div class="form-section-title"><i class="fas fa-microchip"></i> Architecture</div>
+                            <div class="form-group">
+                                <select name="architecture" id="linux-arch">
+                                    <option value="x64">x64 (64-bit)</option>
+                                    <option value="x86">x86 (32-bit)</option>
+                                    <option value="arm">ARM (32-bit)</option>
+                                    <option value="arm64">ARM64 (64-bit)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-section-title"><i class="fas fa-cube"></i> Binary Type</div>
+                            <div class="form-group">
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="binary_type" value="static" checked>
+                                        <span>Static <small>(includes all libraries)</small></span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="binary_type" value="dynamic">
+                                        <span>Dynamic <small>(depends on system libraries)</small></span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="binary_type" value="source">
+                                        <span>Source <small>(Python script, no compilation)</small></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Auto Reconnect Interval (s)</label>
+                                <input type="number" name="auto_reconnect" value="30" placeholder="0 to disable">
+                            </div>
+
+                            <div class="form-section-title"><i class="fas fa-lock"></i> Persistence Methods</div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="persist_systemd" checked>
+                                    Systemd Service
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="persist_cron" checked>
+                                    Cron Job
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="persist_bashrc">
+                                    .bashrc / .profile
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="persist_initd">
+                                    Init.d Script
+                                </label>
+                            </div>
+
+                            <div class="form-section-title"><i class="fas fa-user-secret"></i> Stealth Options</div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="encryption" checked>
+                                    Enable Encryption (AES)
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="anti_debug">
+                                    Anti-Debug Checks
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="hidden_process" checked>
+                                    Hidden Process Name
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="delete_logs" checked>
+                                    Log File Deletion
+                                </label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="obfuscate">
+                                    Obfuscate Code
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Process Name (disguise)</label>
+                                <input type="text" name="process_name" placeholder="[kworker/0:0]"
+                                    value="[kworker/0:0]">
+                            </div>
+                            <div class="form-group">
+                                <label>Output Filename</label>
+                                <input type="text" name="app_name" placeholder="system-update" value="system-update">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-download"></i> Generate Linux Agent
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Android -->
+                    <div class="generator-card">
+                        <div class="generator-icon android">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <h3>Android Agent</h3>
+                        <p>Generate Android APK config</p>
+
+                        <form id="form-android" class="generator-form">
+                            <div class="form-group">
+                                <label>C2 Server IP/Domain</label>
+                                <input type="text" name="server" placeholder="192.168.1.100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Port</label>
+                                <input type="number" name="port" value="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label>App Name</label>
+                                <input type="text" name="app_name" value="System Update" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Package Name</label>
+                                <input type="text" name="package_name" value="com.android.systemupdate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-cog"></i> Generate Config
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Page -->
+            <section id="page-logs" class="page">
+                <header class="page-header">
+                    <h1>Activity Logs</h1>
+                    <p class="page-description">View system activity and audit trail</p>
+                </header>
+
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <select id="log-type-filter">
+                            <option value="">All Types</option>
+                            <option value="connection">Connection</option>
+                            <option value="command">Command</option>
+                            <option value="file_download">File Download</option>
+                            <option value="file_upload">File Upload</option>
+                            <option value="payload_generate">Payload Generate</option>
+                        </select>
+                        <select id="log-result-filter">
+                            <option value="">All Results</option>
+                            <option value="success">Success</option>
+                            <option value="failure">Failure</option>
+                        </select>
+                    </div>
+                    <div class="export-group">
+                        <button class="btn btn-sm" onclick="exportLogs('csv')">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="btn btn-sm" onclick="exportLogs('json')">
+                            <i class="fas fa-file-code"></i> JSON
+                        </button>
+                        <button class="btn btn-sm" onclick="exportLogs('pdf')">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                        <button class="btn btn-sm" onclick="exportLogs('txt')">
+                            <i class="fas fa-file-alt"></i> TXT
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table" id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Type</th>
+                                    <th>Action</th>
+                                    <th>Agent</th>
+                                    <th>User</th>
+                                    <th>Result</th>
+                                    <th>IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination" id="logs-pagination">
+                        <!-- Dynamic pagination -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page">
+                <header class="page-header">
+                    <h1>Settings</h1>
+                    <p class="page-description">Server configuration and user preferences</p>
+                </header>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <i class="fas fa-server"></i>
+                            <h3>Server Information</h3>
+                        </div>
+                        <div class="settings-card-body">
+                            <div class="settings-info-row"><span class="label">Version</span><span class="value" id="settings-version">1.0.0</span></div>
+                            <div class="settings-info-row"><span class="label">Uptime</span><span class="value" id="settings-uptime">-</span></div>
+                            <div class="settings-info-row"><span class="label">Database</span><span class="value" id="settings-db">SQLite</span></div>
+                            <div class="settings-info-row"><span class="label">Host</span><span class="value" id="settings-host">-</span></div>
+                            <div class="settings-info-row"><span class="label">Port</span><span class="value" id="settings-port">-</span></div>
+                            <div class="settings-info-row"><span class="label">Active Agents</span><span class="value" id="settings-agents">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <i class="fas fa-key"></i>
+                            <h3>Change Password</h3>
+                        </div>
+                        <div class="settings-card-body">
+                            <form id="change-password-form" class="settings-form">
+                                <div class="form-group">
+                                    <label for="current-pwd"><i class="fas fa-lock"></i> Current Password</label>
+                                    <input type="password" id="current-pwd" required autocomplete="current-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-pwd"><i class="fas fa-lock"></i> New Password</label>
+                                    <input type="password" id="new-pwd" required minlength="8" autocomplete="new-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-pwd"><i class="fas fa-lock"></i> Confirm New Password</label>
+                                    <input type="password" id="confirm-pwd" required minlength="8" autocomplete="new-password">
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Password
+                                </button>
+                                <div id="pwd-error" class="error-message"></div>
+                                <div id="pwd-success" class="success-message"></div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <i class="fas fa-user-circle"></i>
+                            <h3>Profile</h3>
+                        </div>
+                        <div class="settings-card-body">
+                            <div class="settings-info-row"><span class="label">Username</span><span class="value" id="settings-username">-</span></div>
+                            <div class="settings-info-row"><span class="label">Email</span><span class="value" id="settings-email">-</span></div>
+                            <div class="settings-info-row"><span class="label">Role</span><span class="value" id="settings-role">-</span></div>
+                            <div class="settings-info-row"><span class="label">Member Since</span><span class="value" id="settings-created">-</span></div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>About</h3>
+                        </div>
+                        <div class="settings-card-body">
+                            <div class="settings-info-row"><span class="label">Framework</span><span class="value">C2 Framework</span></div>
+                            <div class="settings-info-row"><span class="label">Purpose</span><span class="value">Educational Red Team Training</span></div>
+                            <div class="settings-info-row"><span class="label">Backend</span><span class="value">Flask + SQLAlchemy</span></div>
+                            <div class="settings-info-row"><span class="label">Frontend</span><span class="value">Vanilla JS + CSS</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Page (Admin Only) -->
+            <section id="page-users" class="page">
+                <header class="page-header">
+                    <h1>User Management</h1>
+                    <p class="page-description">Manage operators and access control</p>
+                </header>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-users"></i> All Users</h2>
+                        <button class="btn btn-sm" onclick="loadUsers()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Details Modal -->
+    <div id="agent-modal" class="modal agent-details-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <div class="agent-modal-title">
+                    <span class="status status-online" id="agent-modal-status">online</span>
+                    <h3 id="agent-modal-title">Agent Details</h3>
+                </div>
+                <button class="modal-close" onclick="closeAgentModal()">&times;</button>
+            </div>
+
+            <!-- Action Buttons Bar -->
+            <div class="agent-actions-bar">
+                <button class="agent-action-btn" onclick="openTerminalFromModal()" title="Open Terminal">
+                    <i class="fas fa-terminal"></i> Terminal
+                </button>
+                <button class="agent-action-btn" onclick="openFilesFromModal()" title="File Manager">
+                    <i class="fas fa-folder"></i> Files
+                </button>
+                <button class="agent-action-btn" onclick="takeScreenshot()" title="Take Screenshot">
+                    <i class="fas fa-camera"></i> Screenshot
+                </button>
+                <button class="agent-action-btn warning" onclick="terminateSession()" title="Terminate Session">
+                    <i class="fas fa-stop-circle"></i> Terminate
+                </button>
+                <button class="agent-action-btn danger" onclick="deleteAgentFromModal()" title="Delete Agent">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="agent-tabs">
+                <button class="agent-tab active" data-tab="overview">
+                    <i class="fas fa-info-circle"></i> Overview
+                </button>
+                <button class="agent-tab" data-tab="system">
+                    <i class="fas fa-microchip"></i> System
+                </button>
+                <button class="agent-tab" data-tab="network">
+                    <i class="fas fa-network-wired"></i> Network
+                </button>
+                <button class="agent-tab" data-tab="software">
+                    <i class="fas fa-cube"></i> Software
+                </button>
+            </div>
+
+            <div class="modal-body agent-modal-body">
+                <!-- Overview Tab -->
+                <div class="agent-tab-content active" id="tab-overview">
+                    <div class="agent-info-grid">
+                        <div class="info-section">
+                            <h4><i class="fas fa-id-card"></i> Identity</h4>
+                            <div class="info-row"><span>Agent ID:</span><span id="info-agent-id">-</span></div>
+                            <div class="info-row"><span>Hostname:</span><span id="info-hostname">-</span></div>
+                            <div class="info-row"><span>Username:</span><span id="info-username">-</span></div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-laptop"></i> System</h4>
+                            <div class="info-row"><span>OS:</span><span id="info-os">-</span></div>
+                            <div class="info-row"><span>Architecture:</span><span id="info-arch">-</span></div>
+                            <div class="info-row"><span>MAC Address:</span><span id="info-mac">-</span></div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-globe"></i> Network</h4>
+                            <div class="info-row"><span>Internal IP:</span><span id="info-internal-ip">-</span></div>
+                            <div class="info-row"><span>External IP:</span><span id="info-external-ip">-</span></div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-clock"></i> Timing</h4>
+                            <div class="info-row"><span>First Seen:</span><span id="info-first-seen">-</span></div>
+                            <div class="info-row"><span>Last Seen:</span><span id="info-last-seen">-</span></div>
+                            <div class="info-row"><span>Uptime:</span><span id="info-uptime">-</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Tab -->
+                <div class="agent-tab-content" id="tab-system">
+                    <div class="agent-info-grid">
+                        <div class="info-section">
+                            <h4><i class="fas fa-microchip"></i> Hardware</h4>
+                            <div class="info-row"><span>CPU:</span><span id="info-cpu">-</span></div>
+                            <div class="info-row"><span>RAM:</span><span id="info-ram">-</span></div>
+                            <div class="info-row"><span>Disk:</span><span id="info-disk">-</span></div>
+                            <div class="info-row"><span>GPU:</span><span id="info-gpu">-</span></div>
+                            <div class="info-row"><span>Screen:</span><span id="info-screen">-</span></div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-shield-alt"></i> Security</h4>
+                            <div class="info-row"><span>Antivirus:</span><span id="info-antivirus">-</span></div>
+                            <div class="info-row"><span>Firewall:</span><span id="info-firewall">-</span></div>
+                            <div class="info-row"><span>UAC:</span><span id="info-uac">-</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Tab -->
+                <div class="agent-tab-content" id="tab-network">
+                    <div class="agent-info-grid">
+                        <div class="info-section full-width">
+                            <h4><i class="fas fa-plug"></i> Active Connections</h4>
+                            <div class="info-list" id="info-connections">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-ethernet"></i> Interfaces</h4>
+                            <div class="info-list" id="info-interfaces">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-wifi"></i> WiFi Networks</h4>
+                            <div class="info-list" id="info-wifi">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-server"></i> DNS & Proxy</h4>
+                            <div class="info-row"><span>DNS Server:</span><span id="info-dns">-</span></div>
+                            <div class="info-row"><span>Proxy:</span><span id="info-proxy">-</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Tab -->
+                <div class="agent-tab-content" id="tab-software">
+                    <div class="agent-info-grid">
+                        <div class="info-section">
+                            <h4><i class="fas fa-play"></i> Running Processes</h4>
+                            <div class="info-list scrollable" id="info-processes">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-cogs"></i> Services</h4>
+                            <div class="info-list scrollable" id="info-services">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-box"></i> Installed Apps</h4>
+                            <div class="info-list scrollable" id="info-apps">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <h4><i class="fas fa-clock"></i> Scheduled Tasks</h4>
+                            <div class="info-list scrollable" id="info-tasks">
+                                <p class="text-muted">No data available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>
